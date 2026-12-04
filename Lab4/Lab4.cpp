@@ -4,10 +4,17 @@
 #include "Move.h"
 #include "FlyMonster.h"
 #include "CrawlingMonster.h"
+#include "Player.h"
 
 using std::cout;
 using std::string;
+typedef int Count; //псевдоним типа данных
+typedef int Coord;//псевдоним типа данных
 
+class Rectangle {
+    Coord x;
+    Coord y;
+ };
 
 //дружественный метод
 void test(const Monster& m)
@@ -37,18 +44,38 @@ bool operator < (FlyMonster m1, FlyMonster m2) {
     return m1.getHealth() < m2.getHealth();
 }
 
+//шаблонная функция
+template <typename TN>
+TN add(TN a, TN b) {
+    return a + b;
+}
+
 int main()
 {
     setlocale(LC_ALL, "RU");
+    //шаблоны
+    Player<double> pl(4);
+    pl.setHealth(10);
+    cout << pl.getHealth() << "\n";
+
+    Player<double> l(4.5);
+    l.setHealth(10.5);
+    cout << l.getHealth() << "\n";
+
+    cout << (pl + l).getHealth() << "\n";
+    cout << add(pl.getHealth(), l.getHealth()) << "\n";
+
+
+
     //абстрактный класс
-    FlyMonster f("Dragon", 10, 3, 20, 40);
+    /*FlyMonster f("Dragon", 10, 3, 20, 40);
     FlyMonster f2("Dragon", 10, 4, 20, 40);
     f2.attack(f);
     f.print();
 
     CrawlingMonster m3;
 
-    m3.attack(f2);
+    m3.attack(f2);*/
 
     //перегрузка и виртуальные методы
     //FlyMonster f1("dragon", 10, 5, 20, 4);

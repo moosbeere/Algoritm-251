@@ -43,6 +43,7 @@ float Monster::getLevel() {
 float Monster::getMaxHealth() {
 	return maxHealth;
 }
+
 float Monster::getHealth() {
 	return health;
 }
